@@ -106,9 +106,9 @@ $teachers = $pdo->query("SELECT name FROM users WHERE role = 'teacher' ORDER BY 
 <body>
     <?php require_once "navigation.php"; ?>
 
-            <main class="container">
+    <main class="container kanban-page">
 
-        <!-- Dlaždice hore – rovnaké triedy ako v Paneli vedúceho, takže majú hotový štýl -->
+        <!-- Dlaždice hore – štýl zdieľajú s Panelom vedúceho cez triedu kanban-page (style.css) -->
         <div class="stats">
             <div class="stat">
                 <div class="stat-number teal"><?= (int) $team['id'] ?></div>

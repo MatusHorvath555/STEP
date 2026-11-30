@@ -1468,16 +1468,16 @@ main.container .card,
     }
 }
 
-/* TEAM LEADER - STATISTIKY */
+/* STATISTIKY – panel vedúceho aj nástenka (kanban-page) */
 
-.team-leader-dashboard .stats {
+:is(.team-leader-dashboard, .kanban-page) .stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px;
     margin: 25px 0;
 }
 
-.team-leader-dashboard .stat {
+:is(.team-leader-dashboard, .kanban-page) .stat {
     padding: 22px;
     background: #ffffff;
     border: 1px solid #e1ebeb;
@@ -1485,41 +1485,41 @@ main.container .card,
     text-align: center;
 }
 
-.team-leader-dashboard .stat-number {
+:is(.team-leader-dashboard, .kanban-page) .stat-number {
     font-size: 32px;
     font-weight: 700;
     margin-bottom: 8px;
 }
 
-.team-leader-dashboard .stat-label {
+:is(.team-leader-dashboard, .kanban-page) .stat-label {
     font-size: 14px;
     color: #64748b;
 }
 
-.team-leader-dashboard .teal {
+:is(.team-leader-dashboard, .kanban-page) .teal {
     color: #0d9488;
 }
 
-.team-leader-dashboard .orange {
+:is(.team-leader-dashboard, .kanban-page) .orange {
     color: #ea580c;
 }
 
-.team-leader-dashboard .blue {
+:is(.team-leader-dashboard, .kanban-page) .blue {
     color: #2563eb;
 }
 
-.team-leader-dashboard .green {
+:is(.team-leader-dashboard, .kanban-page) .green {
     color: #16a34a;
 }
 
 @media (max-width: 800px) {
-    .team-leader-dashboard .stats {
+    :is(.team-leader-dashboard, .kanban-page) .stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 450px) {
-    .team-leader-dashboard .stats {
+    :is(.team-leader-dashboard, .kanban-page) .stats {
         grid-template-columns: 1fr;
     }
 }
