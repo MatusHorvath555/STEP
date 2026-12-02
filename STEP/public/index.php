@@ -22,7 +22,7 @@ session_start();
 
             <!-- Čistý obal iba s reálnym logom -->
             <div class="site-logo">
-                <a href="index.php" class="logo-link">
+                <a href="about/index.html" class="logo-link">
                     <img src="logo.png" alt="STEP Logo" class="custom-logo">
                 </a>
             </div>

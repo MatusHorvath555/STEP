@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+  <title id="title">Štruktúra aplikácie STEP</title>
+  <desc id="desc">Schéma zobrazuje vstup do aplikácie a štyri používateľské roly s ich hlavnými časťami.</desc>
+  <defs>
+    <style>
+      .box { fill: #ffffff; stroke: #0C4E57; stroke-width: 2.5; rx: 12; }
+      .mainbox { fill: #0C4E57; stroke: #0C4E57; }
+      .rolebox { fill: #eaf5f6; stroke: #008DA3; stroke-width: 2; rx: 12; }
+      .heading { font: bold 22px Arial, sans-serif; fill: #ffffff; }
+      .role { font: bold 19px Arial, sans-serif; fill: #0C4E57; }
+      .item { font: 16px Arial, sans-serif; fill: #263238; }
+      .line { fill: none; stroke: #66858a; stroke-width: 2.5; }
+      .small { font: 14px Arial, sans-serif; fill: #52666a; }
+    </style>
+  </defs>
+  <rect width="1000" height="620" fill="#F4F4F4"/>
+  <rect class="mainbox" x="350" y="24" width="300" height="65" rx="12"/>
+  <text class="heading" x="500" y="64" text-anchor="middle">APLIKÁCIA STEP</text>
+
+  <path class="line" d="M500 89 V119"/>
+  <rect class="box" x="350" y="119" width="300" height="58" rx="12"/>
+  <text class="role" x="500" y="155" text-anchor="middle">Prihlásenie / registrácia</text>
+
+  <path class="line" d="M500 177 V207 H130 V238 M500 207 V238 M500 207 H870 V238"/>
+  <path class="line" d="M500 207 V430"/>
+  <rect class="rolebox" x="25" y="238" width="210" height="158" rx="12"/>
+  <text class="role" x="130" y="271" text-anchor="middle">Študent</text>
+  <text class="item" x="45" y="306">• Prehľad úloh</text>
+  <text class="item" x="45" y="334">• Kanban nástenka</text>
+  <text class="item" x="45" y="362">• Detail úlohy</text>
+
+  <rect class="rolebox" x="265" y="238" width="210" height="158" rx="12"/>
+  <text class="role" x="370" y="271" text-anchor="middle">Vedúci tímu</text>
+  <text class="item" x="285" y="306">• Úlohy tímu</text>
+  <text class="item" x="285" y="334">• Správa úloh</text>
+  <text class="item" x="285" y="362">• Sledovanie aktivít</text>
+
+  <rect class="rolebox" x="525" y="238" width="210" height="158" rx="12"/>
+  <text class="role" x="630" y="271" text-anchor="middle">Učiteľ</text>
+  <text class="item" x="545" y="306">• Prehľad tímov</text>
+  <text class="item" x="545" y="334">• Prehľad úloh</text>
+  <text class="item" x="545" y="362">• Štatistiky</text>
+
+  <rect class="rolebox" x="765" y="238" width="210" height="158" rx="12"/>
+  <text class="role" x="870" y="271" text-anchor="middle">Administrátor</text>
+  <text class="item" x="785" y="306">• Správa používateľov</text>
+  <text class="item" x="785" y="334">• Správa prístupov</text>
+  <text class="item" x="785" y="362">• Administrácia</text>
+
+  <path class="line" d="M130 396 V448 H870 V396 M370 396 V448 M630 396 V448 M500 448 V480"/>
+  <rect class="mainbox" x="300" y="480" width="400" height="62" rx="12"/>
+  <text class="heading" x="500" y="518" text-anchor="middle">Spoločná databáza a údaje</text>
+  <text class="small" x="500" y="585" text-anchor="middle">Dostupné funkcie sa riadia používateľskou rolou a oprávneniami.</text>
+</svg>
