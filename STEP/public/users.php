@@ -3,22 +3,13 @@
 session_start();
 require_once __DIR__ . "/../config/config.php";
 
-// Dočasný náhľad povolený iba na localhoste.
-$allowedHosts = ['localhost', '127.0.0.1', '::1'];
-$currentHost = $_SERVER['HTTP_HOST'] ?? '';
-$currentHost = explode(':', $currentHost)[0];
-
-$isLocalhost = in_array($currentHost, $allowedHosts, true);
-
+// Kontrola administrátorského oprávnenia
 $isAdmin = isset($_SESSION['role']) && $_SESSION['role'] === 'admin';
 
-// Mimo localhostu je prístup povolený iba administrátorovi.
-if (!$isAdmin && !$isLocalhost) {
+if (!$isAdmin) {
     http_response_code(403);
     exit('Prístup zamietnutý. Táto stránka je určená iba pre administrátora.');
 }
-
-$previewMode = !$isAdmin;
 
 // Ochrana formulárov proti CSRF
 if (empty($_SESSION['csrf_token'])) {
@@ -80,7 +71,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['admin_message'] = $updateStmt->rowCount() > 0
                     ? 'Rola používateľa bola úspešne zmenená.'
                     : 'Rola sa nezmenila. Používateľ možno nemá upraviteľnú rolu.';
-
             } elseif ($action === 'deactivate' || $action === 'activate') {
 
                 if ($action === 'deactivate') {
@@ -110,11 +100,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } else {
                     $_SESSION['admin_message'] = 'Účet sa nepodarilo zmeniť. Skontroluj, či existuje a nie je administrátorský.';
                 }
-
             } else {
                 $_SESSION['admin_message'] = 'Neznáma akcia.';
             }
-
         } catch (Exception $e) {
             $_SESSION['admin_message'] = 'Zmenu sa nepodarilo vykonať: ' . $e->getMessage();
         }
@@ -132,7 +120,7 @@ unset($_SESSION['admin_message']);
 $search = trim($_GET['search'] ?? '');
 $selectedRole = $_GET['role'] ?? '';
 
-$allowedRoles = ['student', 'teacher', 'team_leader', 'admin'];
+$allowedRoles = ['student', 'teacher', 'admin'];
 
 if (!in_array($selectedRole, $allowedRoles, true)) {
     $selectedRole = '';
@@ -257,20 +245,6 @@ function roleClass($role)
             </div>
         </div>
 
-        <?php if ($previewMode): ?>
-            <?php if ($adminMessage !== ''): ?>
-                <div class="admin-message">
-                    <?= e($adminMessage) ?>
-                </div>
-            <?php endif; ?>
-            <div class="preview-warning">
-                <strong>Režim náhľadu:</strong>
-                Stránka je otvorená bez administrátorského účtu.
-                Údaje môžeš prezerať, ale administrátorské úpravy nie sú dostupné.
-                Tento režim funguje iba na localhoste.
-            </div>
-        <?php endif; ?>
-
         <!-- ŠTATISTIKY -->
 
         <div class="stats">
@@ -332,11 +306,6 @@ function roleClass($role)
                     <option value="teacher"
                         <?= $selectedRole === 'teacher' ? 'selected' : '' ?>>
                         Učiteľ
-                    </option>
-
-                    <option value="team_leader"
-                        <?= $selectedRole === 'team_leader' ? 'selected' : '' ?>>
-                        Vedúci tímu
                     </option>
 
                     <option value="admin"
