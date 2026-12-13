@@ -104,7 +104,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['admin_message'] = 'Neznáma akcia.';
             }
         } catch (Exception $e) {
-            $_SESSION['admin_message'] = 'Zmenu sa nepodarilo vykonať: ' . $e->getMessage();
+            error_log($e->getMessage());
+            $_SESSION['admin_message'] = 'Zmenu sa nepodarilo vykonať.';
         }
     }
 

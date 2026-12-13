@@ -4,7 +4,7 @@ $db = require __DIR__ . '/config.local.php';
 
 try {
     $pdo = new PDO(
-        "pgsql:host={$db['host']};port={$db['port']};dbname={$db['dbname']}",
+        "pgsql:host={$db['host']};port={$db['port']};dbname={$db['dbname']};sslmode=require",
         $db['user'],
         $db['password']
     );
