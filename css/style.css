@@ -442,3 +442,14 @@ footer {
   display: block;
   text-decoration: none;
 }
+.pdf-embed {
+  width: 100%;
+  height: 600px;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 119, 6, 0.12);
+  margin-top: 15px;
+}
+
+.article-spaced {
+  margin-top: 30px;
+}
